@@ -14,10 +14,11 @@ sh("apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq 
 # 2) IB Gateway (version stable officielle)
 inst = "/tmp/ibgw.sh"
 sh(f"wget -q -O {inst} https://download2.interactivebrokers.com/installers/ibgateway/stable-standalone/ibgateway-stable-standalone-linux-x64.sh && chmod +x {inst}")
-sh(f"rm -rf /tmp/igw && {inst} -q -dir /tmp/igw")
+sh(f"rm -rf /tmp/igw && {inst} -q -dir /tmp/igw") if not glob.glob("/tmp/igw/jars/twslaunch-*.jar") else None
 jar = glob.glob("/tmp/igw/jars/twslaunch-*.jar")
 if not jar: raise SystemExit("ECHEC: version Gateway introuvable")
-ver = re.search(r"twslaunch-(\d+)\.jar", jar[0]).group(1)
+ver = "".join(re.findall(r"\d+", os.path.basename(jar[0])))[:4]
+if not ver: raise SystemExit("ECHEC version: " + jar[0])
 dest = f"{JTS}/ibgateway/{ver}"
 shutil.rmtree(dest, ignore_errors=True); os.makedirs(os.path.dirname(dest), exist_ok=True)
 shutil.move("/tmp/igw", dest)
