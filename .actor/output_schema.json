@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "News Radar output",
+  "description": "Articles found for each keyword.",
+  "properties": {
+    "articles": {
+      "type": "string",
+      "title": "Articles (dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
