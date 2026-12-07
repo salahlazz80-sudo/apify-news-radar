@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "news-radar",
+  "title": "News Radar - Google News + GDELT keyword monitor",
+  "description": "Get the latest news articles for any keywords from Google News RSS and the GDELT global news database, merged and de-duplicated into one clean dataset. No API key needed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Articles",
+          "transformation": { "fields": ["query", "title", "source", "published", "url", "provider"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}
