@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "name": "french-company-search",
+  "title": "French Company Search – SIRENE / RNE (B2B leads France)",
+  "description": "Search French companies by name, activity (NAF code), postal code or department using the official free government API. Get SIREN/SIRET, address, GPS, size, creation date, revenue and executives. No API key needed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Companies",
+          "transformation": {
+            "fields": [
+              "name",
+              "siren",
+              "naf_code",
+              "employees",
+              "city",
+              "postal_code",
+              "address",
+              "created",
+              "status",
+              "revenue"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

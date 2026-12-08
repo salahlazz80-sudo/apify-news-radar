@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Companies",
+  "description": "Search French companies by name, activity (NAF code), postal code or department using the official free government API. ",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Companies (dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "French Company Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search terms",
+      "type": "array",
+      "description": "Company names or keywords (e.g. boulangerie, plombier, Carrefour). Leave empty to use filters only.",
+      "editor": "stringList",
+      "prefill": [
+        "boulangerie"
+      ]
+    },
+    "code_postal": {
+      "title": "Postal code",
+      "type": "string",
+      "description": "Filter by postal code of the head office, e.g. 75011",
+      "editor": "textfield",
+      "prefill": "75011"
+    },
+    "departement": {
+      "title": "Department",
+      "type": "string",
+      "description": "Filter by department number, e.g. 92",
+      "editor": "textfield"
+    },
+    "activite_principale": {
+      "title": "NAF/APE code",
+      "type": "string",
+      "description": "Filter by activity code, e.g. 10.71C (bakery) or 43.22A (plumbing)",
+      "editor": "textfield"
+    },
+    "etat_administratif": {
+      "title": "Status",
+      "type": "string",
+      "description": "A = active companies, C = closed",
+      "editor": "select",
+      "enum": [
+        "A",
+        "C"
+      ],
+      "default": "A"
+    },
+    "includeExecutives": {
+      "title": "Include executives",
+      "type": "boolean",
+      "description": "Add directors' names and roles (never for companies that opted out of commercial reuse).",
+      "default": true
+    },
+    "maxResults": {
+      "title": "Max results per search",
+      "type": "integer",
+      "description": "Maximum companies per search term",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": []
+}
