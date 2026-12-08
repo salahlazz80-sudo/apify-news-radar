@@ -8,7 +8,7 @@ API = "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/dataset
 UA = {"User-Agent": "Apify-BodaccMonitor/1.0"}
 FAMILIES = {"creations": "Créations", "sales": "Ventes et cessions", "insolvency": "Procédures collectives",
             "closures": "Radiations", "modifications": "Modifications diverses", "accounts": "Dépôts des comptes",
-            "immatriculations": "Immatriculations"}
+            "immatriculations": "Immatriculations", "conciliation": "Procédures de conciliation", "other": "Annonces diverses"}
 
 
 def parse(s):
@@ -43,14 +43,14 @@ async def main():
         inp = await Actor.get_input() or {}
         fams = [FAMILIES.get(f, f) for f in (inp.get("eventTypes") or ["creations", "insolvency"])]
         days = int(inp.get("daysBack", 7)); maxr = int(inp.get("maxResults", 500))
-        where = [f'dateparution >= date"{(date.today() - timedelta(days=days)).isoformat()}"',
+        where = [f"dateparution >= date'{(date.today() - timedelta(days=days)).isoformat()}'",
                  "(" + " or ".join(f'familleavis_lib = "{f}"' for f in fams) + ")"]
         if inp.get("departments"):
             where.append("(" + " or ".join(f'numerodepartement = "{d}"' for d in inp["departments"]) + ")")
         if inp.get("postalCodes"):
             where.append("(" + " or ".join(f'cp = "{c}"' for c in inp["postalCodes"]) + ")")
         if inp.get("keyword"):
-            where.append(f'search("{inp["keyword"]}")')
+            where.append('search("%s")' % str(inp["keyword"]).replace('"', ''))
         got, off = 0, 0
         async with httpx.AsyncClient(headers=UA, timeout=60) as cl:
             while got < maxr and off < 9900:
