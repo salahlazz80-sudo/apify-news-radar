@@ -13,7 +13,7 @@ if [ ! -x $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager ]; then
 fi
 SM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
 yes | $SM --licenses >/dev/null 2>&1
-$SM "platforms;android-35" "build-tools;35.0.0" "platform-tools" >/dev/null 2>&1
+$SM "platforms;android-36" "build-tools;35.0.0" "platform-tools" >/dev/null 2>&1
 echo "SDK: $(ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools | tr '\n' ' ')"
 BT=$ANDROID_HOME/build-tools/35.0.0
 # 2) Gradle
@@ -25,7 +25,7 @@ echo "GRADLE: $(ls /opt | grep gradle)"
 $BT/aapt dump badging $P/MyDaftar.apk > $B/badging.txt 2>/dev/null
 grep -E "^package:|application-label:|application-icon-" $B/badging.txt | head -12
 OLDVC=$(grep -o "versionCode='[0-9]*'" $B/badging.txt | grep -o "[0-9]*")
-NEWVC=$((OLDVC+1))
+NEWVC=$((OLDVC+2))
 LABEL=$(grep -o "^application-label:'[^']*'" $B/badging.txt | sed "s/application-label:'//;s/'$//")
 [ -z "$LABEL" ] && LABEL="MyDaftar"
 URL=$( { $BT/aapt dump --values resources $P/MyDaftar.apk 2>/dev/null; $BT/aapt dump xmltree $P/MyDaftar.apk AndroidManifest.xml 2>/dev/null; } \
@@ -53,13 +53,13 @@ EOF
 cat > build.gradle <<'EOF'
 plugins { id 'com.android.application' version '8.5.2' apply false }
 EOF
-echo "org.gradle.jvmargs=-Xmx2g" > gradle.properties
+printf "org.gradle.jvmargs=-Xmx2g\nandroid.suppressUnsupportedCompileSdk=36\n" > gradle.properties
 cat > app/build.gradle <<EOF
 plugins { id 'com.android.application' }
 android {
   namespace 'com.mydaftarapp.app'
-  compileSdk 35
-  defaultConfig { applicationId 'com.mydaftarapp.app'; minSdk 24; targetSdk 35; versionCode $NEWVC; versionName '1.0.$NEWVC' }
+  compileSdk 36
+  defaultConfig { applicationId 'com.mydaftarapp.app'; minSdk 24; targetSdk 36; versionCode $NEWVC; versionName '1.0.$NEWVC' }
   signingConfigs { rel {
     storeFile file('$P/signing.keystore')
     storePassword System.getenv('KS_PW'); keyAlias System.getenv('K_ALIAS'); keyPassword System.getenv('K_PW') } }
