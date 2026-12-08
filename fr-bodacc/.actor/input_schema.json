@@ -1,0 +1,57 @@
+{
+  "title": "BODACC Monitor",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "eventTypes": {
+      "title": "Event types",
+      "type": "array",
+      "description": "creations, immatriculations, sales, insolvency, closures, modifications, accounts",
+      "editor": "stringList",
+      "prefill": [
+        "creations",
+        "insolvency"
+      ]
+    },
+    "departments": {
+      "title": "Departments",
+      "type": "array",
+      "description": "Department numbers, e.g. 75, 92, 13 (empty = all France)",
+      "editor": "stringList",
+      "prefill": [
+        "92"
+      ]
+    },
+    "postalCodes": {
+      "title": "Postal codes",
+      "type": "array",
+      "description": "Optional postal codes filter",
+      "editor": "stringList"
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Optional full-text keyword, e.g. restaurant, boulangerie",
+      "editor": "textfield"
+    },
+    "daysBack": {
+      "title": "Days back",
+      "type": "integer",
+      "description": "How many days of announcements to fetch",
+      "editor": "number",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "maxResults": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Maximum announcements",
+      "editor": "number",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 9900
+    }
+  },
+  "required": []
+}

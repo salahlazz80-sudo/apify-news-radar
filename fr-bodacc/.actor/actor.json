@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "name": "bodacc-france-monitor",
+  "title": "BODACC Monitor – new companies, business sales & insolvencies in France",
+  "description": "Track official BODACC announcements: newly created companies, sales of businesses (fonds de commerce), insolvency proceedings and closures, filtered by department, postal code and keyword. Perfect for lead generation and risk monitoring. No API key needed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Announcements",
+          "transformation": {
+            "fields": [
+              "date",
+              "family",
+              "type",
+              "company",
+              "siren",
+              "city",
+              "postal_code",
+              "activity",
+              "judgment",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

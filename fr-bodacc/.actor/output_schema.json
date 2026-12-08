@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Announcements",
+  "description": "Track official BODACC announcements: newly created companies, sales of businesses (fonds de commerce), insolvency procee",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Announcements (dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
