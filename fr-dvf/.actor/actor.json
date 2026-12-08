@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "name": "french-property-prices",
+  "title": "French Property Prices – DVF real estate sales & price per m²",
+  "description": "Real sale prices of apartments and houses in any French town from the official DVF open data: price, surface, price per m², rooms, address and GPS, plus median price per m² per town. No API key needed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Property sales",
+          "transformation": {
+            "fields": [
+              "record",
+              "town",
+              "date",
+              "type",
+              "price_eur",
+              "surface_m2",
+              "price_per_m2",
+              "rooms",
+              "address",
+              "median_price_per_m2"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

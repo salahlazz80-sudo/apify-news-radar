@@ -1,0 +1,58 @@
+{
+  "title": "French Property Prices",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "towns": {
+      "title": "Towns",
+      "type": "array",
+      "description": "Town names, INSEE codes or postal codes (e.g. Colombes, 69003, Bordeaux)",
+      "editor": "stringList",
+      "prefill": [
+        "Colombes"
+      ]
+    },
+    "years": {
+      "title": "Years",
+      "type": "array",
+      "description": "Sale years to include (data published with ~6 months delay)",
+      "editor": "stringList",
+      "prefill": [
+        "2025",
+        "2024"
+      ]
+    },
+    "propertyTypes": {
+      "title": "Property types",
+      "type": "array",
+      "description": "Appartement, Maison, Local industriel. commercial ou assimilé",
+      "editor": "stringList",
+      "prefill": [
+        "Appartement",
+        "Maison"
+      ]
+    },
+    "output": {
+      "title": "Output",
+      "type": "string",
+      "description": "sales = every sale, summary = median price per m², both = all",
+      "editor": "select",
+      "enum": [
+        "both",
+        "sales",
+        "summary"
+      ],
+      "default": "both"
+    },
+    "maxResults": {
+      "title": "Max sales per town",
+      "type": "integer",
+      "description": "Maximum sale rows per town",
+      "editor": "number",
+      "default": 2000,
+      "minimum": 1,
+      "maximum": 100000
+    }
+  },
+  "required": []
+}

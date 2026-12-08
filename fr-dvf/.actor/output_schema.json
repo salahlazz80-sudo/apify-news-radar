@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Property sales",
+  "description": "Real sale prices of apartments and houses in any French town from the official DVF open data: price, surface, price per ",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Property sales (dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
