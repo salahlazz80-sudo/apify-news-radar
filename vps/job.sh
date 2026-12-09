@@ -1,14 +1,17 @@
 #!/bin/bash
-# job 8: WSDM preflight check of submission.zip (read-only)
+# job 9: verify IBKR config (no secrets printed) + WSDM preflight
 echo "=== START $(date) ==="
+F=/opt/ibkr/config.ini
+ls -la --time-style=full-iso $F
+grep '^IbLoginId=' $F
+P=$(grep -m1 '^IbPassword=' $F | cut -d= -f2-)
+echo "password set: $([ -n "$P" ] && echo yes || echo no), length=${#P}"
+unset P
 cd /opt/wsdm
-ls -la | head -30
 curl -fsSL -o preflight.py https://wsdm2027-submission-portal.wsdm2027-cup.workers.dev/preflight.py && echo "preflight downloaded"
-unzip -p submission.zip README.md 2>/dev/null | head -30
-docker images | head -8
-ls -t *.log logs 2>/dev/null | head; grep -rl -i "smoke" /opt/wsdm --include=*.log 2>/dev/null | head -3
-for f in $(grep -rl -i "smoke" /opt/wsdm --include=*.log 2>/dev/null | head -2); do echo "--- $f"; tail -15 "$f"; done
-TAG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | grep -iE 'algo|wsdm|lhc|method' | head -1)
+docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | head -6
+unzip -p submission.zip README.md 2>/dev/null | head -20
+TAG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | head -1)
 echo "TAG=$TAG"
 python3 preflight.py submission.zip --image "$TAG" 2>&1 | tail -40
 echo "=== END $(date) ==="
